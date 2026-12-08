@@ -119,10 +119,12 @@ const VIDEOS: Record<string, { file: string; dur: number; caption: string; btn: 
     caption: '🎬 <b>5-dars: Hisobchi ilovasi</b> (1:29)\n\nKirim-chiqim, «taksi 25 ming» deb tez yozish, qarz berdim/oldim, hisobot va byudjet. Bepul.\nMadina ovozida, ekranda yozma subtitr bilan.' },
   '6': { file: 'ishlab.mp4', dur: 112, btn: '🎬 6-dars: Ishlab chiqarish',
     caption: '🎬 <b>6-dars: Ishlab chiqarish ilovasi</b> (1:52)\n\nPishiriq va boshqa mahsulot tayyorlaydiganlar uchun: xomashyo, necha kg sotildi, qarzga sotish, xarajatlar, 1 kg tannarxi va oylik foyda-ziyon. Bepul.\nMadina ovozida, ekranda yozma subtitr bilan.' },
+  '7': { file: 'bilyard.mp4', dur: 90, btn: '🎬 7-dars: Bilyard hisobchi',
+    caption: '🎬 <b>7-dars: Bilyard hisobchi ilovasi</b> (1:30)\n\nBilyard klublar uchun: stol vaqti (soat narxi bilan), bar — choy, ichimlik, toʻlov, qarzlar va kunlik/oylik tushum. Telefonga ilova qilib oʻrnatish mumkin. Bepul.\nMadina ovozida, ekranda yozma subtitr bilan.' },
 };
-const VORDER = ['1', '2', '3', '4', '5', '6'];
+const VORDER = ['1', '2', '3', '4', '5', '6', '7'];
 // barcha video darslar tugmalari (2 tadan qator)
-export const videoRows = () => [[{ text: '🎬 1-dars: Boshlash', callback_data: 'v:1' }, { text: '🎬 2-dars: Foyda', callback_data: 'v:2' }], [{ text: '🎬 3-dars: Kassir', callback_data: 'v:3' }, { text: '🎬 4-dars: Qaytarish', callback_data: 'v:4' }], [{ text: '🎬 5-dars: Hisobchi', callback_data: 'v:5' }, { text: '🎬 6-dars: Ishlab chiqarish', callback_data: 'v:6' }]];
+export const videoRows = () => [[{ text: '🎬 1-dars: Boshlash', callback_data: 'v:1' }, { text: '🎬 2-dars: Foyda', callback_data: 'v:2' }], [{ text: '🎬 3-dars: Kassir', callback_data: 'v:3' }, { text: '🎬 4-dars: Qaytarish', callback_data: 'v:4' }], [{ text: '🎬 5-dars: Hisobchi', callback_data: 'v:5' }, { text: '🎬 6-dars: Ishlab chiqarish', callback_data: 'v:6' }], [{ text: '🎬 7-dars: Bilyard hisobchi', callback_data: 'v:7' }]];
 
 // /video — barcha darslar ro'yxati
 export async function sendVideoMenu(token: string, chat: number) {

@@ -20,7 +20,7 @@ const GUIDE_WORDS = ['yordam', 'help', 'qoʻllanma', "qo'llanma", 'qollanma'];
 const SHOP_BTNS = MENU.filter((x) => x !== 'hamyon nazorat' && !GUIDE_WORDS.includes(x));
 // ilovani ochish + qo'llanma tugmalari
 // uchta ilova: Minimarket POS (do'kon), Hisobchi (shaxsiy kirim-chiqim, qarz), Ishlab chiqarish (xomashyo, sotuv, foyda-ziyon)
-const appBtn = async (text = '🏪 Minimarket POS') => { const u = await secret('app_url'); return u ? { inline_keyboard: [[{ text, web_app: { url: u } }], [{ text: '🧮 Hisobchi', web_app: { url: u + 'hisobchi/' } }, { text: '🏭 Ishlab chiqarish', web_app: { url: u + 'ishlab/' } }], [guideBtn.inline_keyboard[0][0], { text: '🎬 Video darslik', callback_data: 'v:menu' }]] } : undefined; };
+const appBtn = async (text = '🏪 Minimarket POS') => { const u = await secret('app_url'); return u ? { inline_keyboard: [[{ text, web_app: { url: u } }], [{ text: '🧮 Hisobchi', web_app: { url: u + 'hisobchi/' } }, { text: '🏭 Ishlab chiqarish', web_app: { url: u + 'ishlab/' } }], [{ text: '🎱 Bilyard hisobchi', web_app: { url: u + 'bilyard/' } }], [guideBtn.inline_keyboard[0][0], { text: '🎬 Video darslik', callback_data: 'v:menu' }]] } : undefined; };
 const getState = async (chat: number) => (await call<any>('tg_state_get', chat)) || {};
 const setState = (chat: number, st: unknown) => call('tg_state_set', chat, JSON.stringify(st || {}));
 const tgName = (m: any) => [m.from && m.from.first_name, m.from && m.from.last_name].filter(Boolean).join(' ') || (m.chat && m.chat.title) || '';

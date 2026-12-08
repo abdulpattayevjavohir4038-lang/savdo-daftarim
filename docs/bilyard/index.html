@@ -591,6 +591,7 @@ function rSozlama() {
     '<div class="grid2"><button class="btn btn-ghost" data-act="export">⬇ Nusxa olish</button><button class="btn btn-ghost" data-act="import">⬆ Nusxani tiklash</button></div>' +
     '<input type="file" id="imp-f" accept=".json,application/json" class="hidden">' +
     '<button class="btn btn-dghost" data-act="wipe">🗑 Hammasini tozalash</button></div></div>' +
+    '<a class="btn btn-ghost" href="../video/bilyard.mp4" target="_blank" rel="noopener">🎬 Video qoʻllanma (1:30)</a>' +
     '<a href="../ilovalar/" class="btn btn-text" data-apps style="align-self:center">▦ Boshqa ilovalar</a></div>';
   $('#main').innerHTML = h;
   $('#cf-ok').onclick = () => { D.cfg.name = $('#cf-n').value.trim() || 'Bilyard klub'; D.cfg.round = +$('#cf-r').value; D.cfg.minMin = Math.max(0, Math.round(num($('#cf-m').value))); save(); render(); toast('Saqlandi'); };
