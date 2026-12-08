@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ilovalar — Minimarket POS, Hisobchi, Ishlab chiqarish</title>
+<title>Ilovalar — Minimarket POS, Hisobchi, Ishlab chiqarish, Bilyard hisobchi</title>
 <meta name="description" content="Minimarket POS (doʻkon kassasi), Hisobchi (kirim-chiqim, qarz daftari) va Ishlab chiqarish (xomashyo, sotuv, foyda-ziyon)">
 <meta id="meta-theme" name="theme-color" content="#f4f6fa">
 <meta name="color-scheme" content="light dark">
@@ -60,6 +60,10 @@
   .tag { display: inline-block; margin-top: 6px; padding: 0 .5rem; border-radius: 999px; font-size: .75rem; font-weight: 600; line-height: 1.375rem; }
   .tag.m { background: rgb(var(--primary-soft)); color: rgb(var(--primary)); }
   .tag.h { background: rgb(var(--pos-soft)); color: rgb(var(--pos)); }
+  .logo.b { background: #0b6b46; color: #fff; font-size: 1.75rem; }
+  html.dark .logo.b { background: #34c785; color: #021a10; }
+  .tag.b { background: #e1f3ea; color: #0b6b46; }
+  html.dark .tag.b { background: #0d2e22; color: #34c785; }
   .tag.ic { background: rgb(var(--warn-soft)); color: rgb(var(--warn)); }
   .grow { flex: 1; min-width: 0; }
   .arr { color: rgb(var(--faint)); flex-shrink: 0; }
@@ -99,13 +103,22 @@
     </div>
     <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
   </a>
-  <div class="note">Hisobchi va Ishlab chiqarish doʻkon hisobidan alohida: Minimarket maʼlumotlariga taʼsir qilmaydi.<br>Botdagi «👛 Hamyon nazorat» yozuvlari Hisobchida ham koʻrinadi.</div>
+  <a class="app" id="go-bl" href="../bilyard/">
+    <div class="logo b" aria-hidden="true">🎱</div>
+    <div class="grow">
+      <div class="t">Bilyard hisobchi</div>
+      <div class="d">Bilyard klublar uchun: stol vaqti (soat narxi bilan), bar — choy, ichimlik, toʻlov, qarzlar, xarajat va kunlik foyda</div>
+      <span class="tag b">Bilyard klub · bepul</span>
+    </div>
+    <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+  </a>
+  <div class="note">Hisobchi, Ishlab chiqarish va Bilyard hisobchi doʻkon hisobidan alohida: Minimarket maʼlumotlariga taʼsir qilmaydi.<br>Botdagi «👛 Hamyon nazorat» yozuvlari Hisobchida ham koʻrinadi.</div>
 </main>
 <script>
   // Telegram ichida ochilganda: kirish maʼlumoti (#tgWebAppData…) tanlangan ilovaga ham o'tadi — parol so'ralmaydi
   (function () {
     var h = location.hash || '';
-    if (h) { document.getElementById('go-pos').href = '../' + h; document.getElementById('go-hb').href = '../hisobchi/' + h; document.getElementById('go-ic').href = '../ishlab/' + h; }
+    if (h) { document.getElementById('go-pos').href = '../' + h; document.getElementById('go-hb').href = '../hisobchi/' + h; document.getElementById('go-ic').href = '../ishlab/' + h; document.getElementById('go-bl').href = '../bilyard/' + h; }
     if (/tgWebAppData=/.test(h)) {
       var s = document.createElement('script');
       s.src = 'https://telegram.org/js/telegram-web-app.js';

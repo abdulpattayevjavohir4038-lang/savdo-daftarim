@@ -1,0 +1,31 @@
+{
+ "name": "Bilyard hisobchi — stollar vaqti, bar va tushum",
+ "short_name": "Bilyard hisobchi",
+ "description": "Bilyard klublar uchun: stol vaqtini hisoblash, bar, toʻlov, qarzlar, xarajat va foyda",
+ "lang": "uz",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f4f6fa",
+ "theme_color": "#0b6b46",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
