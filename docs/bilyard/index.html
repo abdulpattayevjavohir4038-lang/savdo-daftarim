@@ -307,7 +307,7 @@ function rStol() {
   let h = '<div class="wrap">' +
     '<div class="row between" style="flex-wrap:wrap"><div><div class="fw7" style="font-size:1.25rem">' + esc(D.cfg.name) + '</div>' +
     '<div class="muted fs14">Band: <b>' + busy + '</b> / ' + D.tables.length + ' · Bugun: <b class="num">' + som(tToday) + '</b> (' + today.length + ' oʻyin)</div></div>' +
-    '<div class="row" style="gap:.5rem"><button class="btn btn-ghost btn-sm" data-act="bar">🍵 Bar sotuv</button><button class="btn btn-ghost btn-sm" data-act="addTable">＋ Stol</button></div></div>';
+    '<div class="row" style="gap:.5rem;flex-wrap:wrap">' + (isApp() ? '' : '<button class="btn btn-felt btn-sm" data-act="install">📲 Ilova qilib oʻrnatish</button>') + '<button class="btn btn-ghost btn-sm" data-act="bar">🍵 Bar sotuv</button><button class="btn btn-ghost btn-sm" data-act="addTable">＋ Stol</button></div></div>';
   if (!D.tables.length) h += '<div class="card empty">Stol yoʻq. «＋ Stol» tugmasini bosing.</div>';
   h += '<div class="tables">' + D.tables.map((t, i) => tableCard(t, i)).join('') + '</div></div>';
   $('#main').innerHTML = h;
@@ -584,6 +584,8 @@ function rSozlama() {
     (D.menu.length ? D.menu.map((m) => '<button class="li" data-act="editMenu" data-id="' + m.id + '"><div class="emo">' + esc(m.emo || '🍽') + '</div><div class="grow fw6 trunc">' + esc(m.name) + '</div><div class="amt">' + som(m.price) + '</div></button>').join('') : '<div class="empty">Menyu boʻsh</div>') + '</div>' +
     '<div class="card"><div class="sect"><div class="sect-t">🎱 Stollar</div><button class="btn btn-soft btn-sm" data-act="addTable">＋ Stol</button></div>' +
     D.tables.map((t) => '<button class="li" data-act="editTable" data-id="' + t.id + '"><div class="emo">🎱</div><div class="grow"><div class="fw6 trunc">' + esc(t.name) + '</div><div class="fs12 faint">' + esc(t.type) + '</div></div><div class="amt">' + som(t.price) + '/soat</div></button>').join('') + '</div>' +
+    '<div class="card"><div class="sect"><div class="sect-t">📲 Ilova</div></div><div style="padding:1rem;display:flex;flex-direction:column;gap:.625rem">' +
+    (isApp() ? '<p class="muted fs14">✅ Ilova sifatida ochilgan.</p>' : '<p class="muted fs14" style="line-height:1.5">Telefon (yoki kompyuter) ekraniga belgisi bilan oʻrnating — oddiy ilovadek ochiladi, internetsiz ham ishlaydi.</p><button class="btn btn-felt" data-act="install">📲 Ilova qilib oʻrnatish</button>') + '</div></div>' +
     '<div class="card"><div class="sect"><div class="sect-t">Maʼlumotlar</div></div><div style="padding:1rem;display:flex;flex-direction:column;gap:.625rem">' +
     '<p class="muted fs14" style="line-height:1.5">Hamma yozuvlar <b>shu telefonda</b> saqlanadi (internetsiz ham ishlaydi). Telefon almashtirsangiz yoki tozalasangiz — avval nusxa oling.</p>' +
     '<div class="grid2"><button class="btn btn-ghost" data-act="export">⬇ Nusxa olish</button><button class="btn btn-ghost" data-act="import">⬆ Nusxani tiklash</button></div>' +
@@ -620,6 +622,33 @@ function exportData() {
   toast('Nusxa yuklab olindi');
 }
 
+/* ================= Ilova qilib oʻrnatish (PWA) ================= */
+let INSTALL = null;
+const inTg = () => /tgWebAppData=/.test(location.hash || '') || !!(window.Telegram && Telegram.WebApp && Telegram.WebApp.initData);
+const isApp = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+const pageUrl = () => location.href.split('#')[0].split('?')[0];
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); INSTALL = e; });
+window.addEventListener('appinstalled', () => { INSTALL = null; toast('✅ Ilova oʻrnatildi — ekraningizda «Bilyard hisobchi» belgisi paydo boʻldi'); });
+function installApp() {
+  if (INSTALL) { INSTALL.prompt(); INSTALL.userChoice.finally(() => { INSTALL = null; }); return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (inTg()) {
+    sheet('📲 Ilova qilib oʻrnatish',
+      '<p class="muted" style="line-height:1.55">Telegram ichida ilovani oʻrnatib boʻlmaydi. Pastdagi tugma sahifani <b>' + (ios ? 'Safari' : 'Chrome') + '</b> brauzerida ochadi — u yerda <b>«Ilova qilib oʻrnatish»</b> tugmasini yana bir marta bosing.</p>' +
+      '<p class="fs13 c-warn" style="line-height:1.5">⚠️ Telegram ichidagi va oʻrnatilgan ilovadagi yozuvlar alohida saqlanadi. Bitta joyda ishlang yoki «Sozlama → Nusxa olish / tiklash» orqali koʻchiring.</p>',
+      '<button class="btn btn-felt" id="in-open">🌐 Brauzerda ochish</button>');
+    $('#in-open').onclick = () => { try { Telegram.WebApp.openLink(pageUrl()); } catch (e) { window.open(pageUrl(), '_blank'); } closeSheet(); };
+    return;
+  }
+  sheet('📲 Ilova qilib oʻrnatish', ios
+    ? '<ol class="muted" style="line-height:1.8;padding-left:1.25rem;margin:0"><li>Safari pastidagi <b>«Ulashish» ⬆️</b> tugmasini bosing</li><li><b>«На экран Домой» / «Add to Home Screen»</b> ni tanlang</li><li><b>«Добавить»</b> ni bosing</li></ol>'
+    : '<ol class="muted" style="line-height:1.8;padding-left:1.25rem;margin:0"><li>Chrome oʻng yuqorisidagi <b>⋮</b> tugmasini bosing</li><li><b>«Установить приложение»</b> yoki <b>«Добавить на главный экран»</b> ni tanlang</li><li><b>«Установить»</b> ni bosing</li></ol>' +
+      '<p class="fs13 faint">Kompyuterda: manzil qatoridagi ⊕ belgisini bosing.</p>', '');
+}
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => { /* ignore */ }); });
+}
+
 /* ================= Tugmalar ================= */
 $('#main').addEventListener('click', (e) => {
   const per2 = e.target.closest('[data-per]'); if (per2) { per = per2.dataset.per; rHisobot(); return; }
@@ -638,6 +667,7 @@ $('#main').addEventListener('click', (e) => {
     case 'editTable': tableSheet(t); break;
     case 'addTable': tableSheet(null); break;
     case 'bar': barSale(); break;
+    case 'install': installApp(); break;
     case 'hist': histSheet(D.hist.find((x) => x.id === id)); break;
     case 'payDebt': {
       const who = b.dataset.who, arr = D.hist.filter((h) => h.pay === 'qarz' && !h.paid && (h.who || 'Nomaʼlum').trim() === who);
